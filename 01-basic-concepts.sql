@@ -189,7 +189,7 @@ set marks = marks + 1;
 
 DELETE FROM student WHERE marks < 44;
 
--- ALter 
+-- ALTER 
 
 ALTER TABLE student
 ADD COLUMN age INT;
@@ -200,11 +200,82 @@ ALTER TABLE student
 DROP COLUMN age;
 
 ALTER TABLE student
-RENAME TO std;
+RENAME TO stu;
+
+ALTER TABLE student
+MODIFY COLUMN age VARCHAR(2); -- modify column's data type or constraint 
 
 ALTER TABLE student
 CHANGE COLUMN age std_age INT NOT NULL;
 
+-- 07 December, 2026 - Monday
+
 ALTER TABLE student
-MODIFY COLUMN age VARCHAR(2); -- modify column's data type or constraint 
+ADD COLUMN age INT NOT NULL DEFAULT 20;
+
+-- TRUNCATE
+
+TRUNCATE TABLE student;
+
+SELECT * FROM student;
+
+-- Practice Question
+
+-- a. change the name of column "name" to "full_name".
+
+ALTER TABLE student
+CHANGE COLUMN name full_name VARCHAR(50);
+
+-- b. delete all the students who scored marks less than 80.
+
+DELETE FROM student WHERE marks<80; 
+
+-- c. delete the column for grades.
+
+SELECT * FROM student;
+
+ALTER TABLE student
+DROP COLUMN grade;
+
+
+-- Sub Quries
+-- there are three ways to write sub qureis
+-- SELECT, From, where
+
+SELECT AVG(marks) FROM student;
+
+SELECT full_name, marks
+FROM student
+WHERE marks > 81.1000;
+
+-- combined query
+
+SELECT full_name, marks
+FROM student
+WHERE marks > (SELECT AVG(marks) FROM student);
+
+
+-- find all the names of all students with even roll number.
+
+-- Step 01
+SELECT rollno from student WHERE rollno % 2 = 0;
+
+-- Step 02
+SELECT name FROM student WHERE rollno IN (102, 104, 106, 108, 110);
+
+-- combined 
+SELECT name FROM student WHERE rollno IN (SELECT rollno from student WHERE rollno % 2 = 0);
+
+
+-- VIEWS in MYSQL
+
+CREATE VIEW view1 AS
+SELECT rollno, full_name, marks FROM student;
+
+SELECT * FROM view1 WHERE marks > 90;
+
+DROP VIEW view1;
+
+
+
 
